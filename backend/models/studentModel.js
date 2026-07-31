@@ -1,4 +1,4 @@
-const db = require('../config/db');
+import db from '../config/db.js';
 
 const Student = {
     getAll: async () => {
@@ -40,4 +40,4 @@ const Student = {
     }
 };
 
-module.exports = Student;
+export default Student;

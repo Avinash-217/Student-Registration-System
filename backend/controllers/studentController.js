@@ -1,8 +1,8 @@
-const Student = require('../models/studentModel');
+import Student from '../models/studentModel.js';
 
 // @desc    Get all students
 // @route   GET /api/students
-const getStudents = async (req, res) => {
+export const getStudents = async (req, res) => {
     try {
         const students = await Student.getAll();
         res.status(200).json(students);
@@ -14,7 +14,7 @@ const getStudents = async (req, res) => {
 
 // @desc    Get a single student
 // @route   GET /api/students/:id
-const getStudent = async (req, res) => {
+export const getStudent = async (req, res) => {
     try {
         const student = await Student.getById(req.params.id);
         if (!student) {
@@ -29,7 +29,7 @@ const getStudent = async (req, res) => {
 
 // @desc    Register a new student
 // @route   POST /api/students
-const registerStudent = async (req, res) => {
+export const registerStudent = async (req, res) => {
     const { name, email, age, course } = req.body;
 
     // Basic validation
@@ -57,7 +57,7 @@ const registerStudent = async (req, res) => {
 
 // @desc    Update student
 // @route   PUT /api/students/:id
-const updateStudent = async (req, res) => {
+export const updateStudent = async (req, res) => {
     const { name, email, age, course } = req.body;
     
     // Basic validation
@@ -90,7 +90,7 @@ const updateStudent = async (req, res) => {
 
 // @desc    Delete student
 // @route   DELETE /api/students/:id
-const deleteStudent = async (req, res) => {
+export const deleteStudent = async (req, res) => {
     try {
         const existingStudent = await Student.getById(req.params.id);
         if (!existingStudent) {
@@ -103,12 +103,4 @@ const deleteStudent = async (req, res) => {
         console.error(error);
         res.status(500).json({ message: 'Server Error deleting student' });
     }
-};
-
-module.exports = {
-    getStudents,
-    getStudent,
-    registerStudent,
-    updateStudent,
-    deleteStudent
 };

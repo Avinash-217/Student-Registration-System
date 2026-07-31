@@ -1,8 +1,9 @@
-const express = require('express');
-const cors = require('cors');
-require('dotenv').config();
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import studentRoutes from './routes/studentRoutes.js';
 
-const studentRoutes = require('./routes/studentRoutes');
+dotenv.config();
 
 const app = express();
 
